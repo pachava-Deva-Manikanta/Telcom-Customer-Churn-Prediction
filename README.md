@@ -1,5 +1,5 @@
 # Customer Churn Prediction
-
+Live link:https://telcom-customer-churn-prediction.vercel.app/
 Telco churn predictor using Random Forest + FastAPI + custom HTML/CSS UI.
 
 ## Dataset
