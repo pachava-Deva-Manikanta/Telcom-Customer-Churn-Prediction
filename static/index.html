@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Churn Radar — Predict Customer Loyalty</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◎</span>
+        <span class="logo-text">Churn<strong>Radar</strong></span>
+      </div>
+      <span class="header-badge">Telco ML Model · v1.0</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="hero-eyebrow">Powered by Random Forest</p>
+    <h1 class="hero-title">Will this customer <em>leave</em>?</h1>
+    <p class="hero-sub">Fill in the customer profile below and get an instant churn probability with risk classification.</p>
+  </section>
+
+  <!-- Main Form -->
+  <main class="container">
+    <form id="churnForm">
+
+      <!-- Section 1: Demographics -->
+      <div class="form-section">
+        <div class="section-label">01 — Demographics</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Gender</label>
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Senior Citizen</label>
+            <select name="SeniorCitizen" required>
+              <option value="">Select</option>
+              <option value="0">No</option>
+              <option value="1">Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Partner</label>
+            <select name="Partner" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Dependents</label>
+            <select name="Dependents" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Account Info -->
+      <div class="form-section">
+        <div class="section-label">02 — Account Info</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Tenure (months)</label>
+            <input type="number" name="tenure" min="0" max="72" placeholder="e.g. 24" required />
+          </div>
+          <div class="field">
+            <label>Contract</label>
+            <select name="Contract" required>
+              <option value="">Select</option>
+              <option value="Month-to-month">Month-to-month</option>
+              <option value="One year">One year</option>
+              <option value="Two year">Two year</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Paperless Billing</label>
+            <select name="PaperlessBilling" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Payment Method</label>
+            <select name="PaymentMethod" required>
+              <option value="">Select</option>
+              <option value="Electronic check">Electronic check</option>
+              <option value="Mailed check">Mailed check</option>
+              <option value="Bank transfer (automatic)">Bank transfer (auto)</option>
+              <option value="Credit card (automatic)">Credit card (auto)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Charges -->
+      <div class="form-section">
+        <div class="section-label">03 — Charges</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Monthly Charges ($)</label>
+            <input type="number" name="MonthlyCharges" step="0.01" min="0" placeholder="e.g. 65.50" required />
+          </div>
+          <div class="field">
+            <label>Total Charges ($)</label>
+            <input type="number" name="TotalCharges" step="0.01" min="0" placeholder="e.g. 1500.00" required />
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Services -->
+      <div class="form-section">
+        <div class="section-label">04 — Services</div>
+        <div class="grid-3">
+          <div class="field">
+            <label>Phone Service</label>
+            <select name="PhoneService" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Multiple Lines</label>
+            <select name="MultipleLines" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No phone service">No phone service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Internet Service</label>
+            <select name="InternetService" required>
+              <option value="">Select</option>
+              <option value="DSL">DSL</option>
+              <option value="Fiber optic">Fiber optic</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Online Security</label>
+            <select name="OnlineSecurity" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Online Backup</label>
+            <select name="OnlineBackup" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Device Protection</label>
+            <select name="DeviceProtection" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tech Support</label>
+            <select name="TechSupport" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Streaming TV</label>
+            <select name="StreamingTV" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Streaming Movies</label>
+            <select name="StreamingMovies" required>
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="No internet service">No internet service</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="btn-text">Run Prediction</span>
+        <span class="btn-icon">→</span>
+      </button>
+    </form>
+
+    <!-- Result Card -->
+    <div id="resultCard" class="result-card hidden">
+      <div class="result-header">
+        <span id="resultIcon" class="result-icon"></span>
+        <div>
+          <p class="result-label">Prediction Result</p>
+          <h2 id="resultVerdict" class="result-verdict"></h2>
+        </div>
+        <div id="riskBadge" class="risk-badge"></div>
+      </div>
+
+      <div class="prob-track-wrap">
+        <div class="prob-track-labels">
+          <span>Retain</span>
+          <span>Churn Probability</span>
+          <span>Churn</span>
+        </div>
+        <div class="prob-track">
+          <div id="probFill" class="prob-fill"></div>
+          <div id="probThumb" class="prob-thumb"></div>
+        </div>
+        <p id="probValue" class="prob-value"></p>
+      </div>
+
+      <p id="resultMessage" class="result-message"></p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    Built with FastAPI + Scikit-learn · Telco Kaggle Dataset
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
